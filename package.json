@@ -1,0 +1,31 @@
+{
+  "name": "distributed-log-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Distributed Log Aggregation and Severity Analysis (SE5090)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sidecar": "node src/sidecar/index.js",
+    "coordinator": "node src/app/coordinator.js",
+    "mapper": "node src/app/mapper.js",
+    "validator": "node src/app/validator.js",
+    "aggregator": "node src/app/aggregator.js",
+    "demo:start": "node scripts/start-demo-local.mjs",
+    "start:coordinator": "node scripts/spawn-role.mjs coordinator",
+    "start:mapper": "node scripts/spawn-role.mjs mapper",
+    "start:validator": "node scripts/spawn-role.mjs validator",
+    "start:aggregator": "node scripts/spawn-role.mjs aggregator"
+  },
+  "dependencies": {
+    "@fastify/http-proxy": "^10.0.2",
+    "axios": "^1.16.0",
+    "fastify": "^5.7.5",
+    "opossum": "^9.0.0",
+    "p-retry": "^7.1.1",
+    "pino": "^9.6.0",
+    "uuid": "^14.0.0"
+  }
+}
